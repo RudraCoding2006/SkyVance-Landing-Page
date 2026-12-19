@@ -3,7 +3,7 @@ import type { ReactNode } from "react"
 
 export const metadata = {
   title: "SkyVance Studio",
-  description: "Design + Engineering for SaaS startups",
+  description: "Custom apps, websites, ERPs, and tailored software built to your vision.",
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

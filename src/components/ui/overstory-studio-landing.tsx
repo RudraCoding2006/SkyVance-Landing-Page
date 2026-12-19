@@ -1,31 +1,27 @@
 "use client"
 
-// Overstory Studio Landing: a complete landing page for a design and
-// engineering studio that works with SaaS startups. The overstory is the top
-// layer of a forest, the leaves that meet the sky, and the whole page is told
-// from underneath it.
+// SkyVance Studio Landing: a complete landing page for a custom design and
+// development studio that builds custom apps, websites, ERPs, and tailored
+// software exactly to a client's needs.
 //
-// The hero opens on a ring of trees seen from below, closing in around a patch
-// of sky as the headline rises. The canopy is generated here, not a photo: a
-// seeded sky with clouds and four depth layers of branches and backlit leaves,
-// drawn once to canvas. Because the layers are real depth, scrolling lifts you
-// up through them (the near leaves fly past first, the far ones last) until
-// you break out into open sky, which is where the page continues. Move the
-// pointer and the layers shift with parallax; click the sky and a gust shakes
-// the branches loose.
+// The hero opens on an atmospheric parallax stage with layered depth and subtle
+// motion as the headline rises. Scrolling moves cleanly into open space,
+// leading through the rest of the page.
 //
 // Below it: a manifesto that writes itself in as you read, counters, a service
-// index with a cursor preview, a horizontal case-study track, a tree that grows
-// through the four stages of the process, quotes in the shade, pricing with a
-// monthly / quarterly switch, questions, and a finale that drops you back down
-// into the trees before a footer with a wordmark the size of the page.
+// index with a cursor preview, a horizontal case-study track, a four-stage
+// process (Brief -> Design -> Build -> Launch), client testimonials, flexible
+// custom-quote engagements, questions, a closing CTA, and a footer with a
+// full-width wordmark.
 //
 // Scroll is driven by GSAP + ScrollTrigger on CSS sticky stages, so nothing is
-// pinned or re-parented. Everything is drawn in this file (canopy, logos,
-// product mocks, the tree) and nothing loads at runtime. Requires `gsap`.
+// pinned or re-parented. Everything is drawn in this file and nothing loads at
+// runtime. Requires `gsap`.
 import * as React from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import sahebLogo from "@/assets/saheb-paper-logo.png"
+import sahebLogoBw from "@/assets/saheb-paper-logo-bw.png"
 
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger)
 
@@ -33,7 +29,7 @@ const useIso = typeof window !== "undefined" ? React.useLayoutEffect : React.use
 
 export type OvsLink = { label: string; href?: string }
 
-export type OvsMark = "watch" | "slash" | "scribe" | "knot" | "venn" | "leaf"
+export type OvsMark = "watch" | "slash" | "scribe" | "knot" | "venn" | "leaf" | "saheb"
 
 export type OvsLogo = { name: string; mark?: OvsMark; type?: "sans" | "serif" | "heavy" }
 
@@ -43,7 +39,7 @@ export type OvsServiceArt = "brand" | "product" | "site" | "code" | "system"
 
 export type OvsService = { title: string; text: string; tags: string[]; time: string; art?: OvsServiceArt }
 
-export type OvsMock = "dashboard" | "chat" | "doc" | "mobile"
+export type OvsMock = "dashboard" | "chat" | "doc" | "mobile" | "erp" | "finance" | "workspace"
 
 export type OvsCase = {
   client: string
@@ -65,8 +61,12 @@ export type OvsQuote = { quote: string; name: string; role: string; mark?: OvsMa
 
 export type OvsPlan = {
   name: string
-  /** Monthly price, or the fixed price when `unit` is not "/mo". `null` prints "Custom". */
+  /** Monthly price, or the fixed price when `unit` is not "/mo". `null` prints `priceText` or "Custom quote". */
   price: number | null
+  /** Optional eyebrow printed above the price line (e.g. "Starting at"). */
+  label?: string
+  /** Display wording when `price` is `null`. Defaults to "Custom quote". */
+  priceText?: string
   /** Price per month when the quarterly switch is on. */
   quarterly?: number
   unit?: string
@@ -144,91 +144,90 @@ const DEFAULT_LINKS = [
 ]
 
 const DEFAULT_HERO = {
-  lead: "Design and Eng For",
-  words: ["SAAS", "AI", "Fintech", "DevTool"],
-  tail: "Startups.",
-  trusted: "Trusted by fast growing startups",
-  cue: "Scroll to rise above the trees",
+  lead: "Custom Software For",
+  words: ["Apps", "Websites", "ERPs", "Ideas"],
+  tail: "Built Right.",
+  trusted: "Tailored software, zero templates, zero limits",
+  cue: "Scroll to explore our work",
 }
 
 const DEFAULT_LOGOS = [
-  { name: "watchup", mark: "watch", type: "heavy" },
-  { name: "Salesive", mark: "slash", type: "heavy" },
-  { name: "ScribeAI", mark: "scribe", type: "serif" },
-  { name: "Salesbase", mark: "knot", type: "sans" },
-  { name: "Venn", mark: "venn", type: "sans" },
+  { name: "Saheb Paper ERP", mark: "saheb", type: "heavy" },
+  { name: "Hisaab", mark: "venn", type: "heavy" },
+  { name: "Studio", mark: "knot", type: "serif" },
+  { name: "Custom ERPs", mark: "slash", type: "sans" },
+  { name: "Web & Mobile", mark: "watch", type: "sans" },
 ]
 
 const DEFAULT_MANIFESTO = {
-  kicker: "Above the canopy",
-  text: "We are a senior design and engineering crew for SaaS founders. [team] We take products from a napkin sketch to something people pay for, [chart] in weeks, not quarters, and we stay until it grows.",
+  kicker: "Who we are",
+  text: "We design and build custom apps, websites, and business software—tailored exactly to your vision. [team] From a rough idea to a finished product, [chart] crafted with no templates and no limits.",
 }
 
 const DEFAULT_STATS = [
-  { value: 48, label: "startups launched since 2019" },
-  { value: 410, prefix: "$", suffix: "M", label: "raised by clients after launch" },
-  { value: 6, suffix: " wks", label: "median time to a shipped v1" },
-  { value: 4.9, decimals: 1, suffix: "/5", label: "average rating from founders" },
+  { value: 100, suffix: "%", label: "custom-built, zero templates" },
+  { value: 2, suffix: "–6 wks", label: "typical delivery timeline" },
+  { value: 1, suffix: ":1", label: "direct developer access" },
+  { value: 24, suffix: "/7", label: "post-launch support & scaling" },
 ]
 
 const DEFAULT_SERVICES = [
-  { title: "Brand & Identity", art: "brand", time: "2 to 3 weeks", text: "Names, marks and a visual voice that make a seed-stage company look like it already won.", tags: ["Naming", "Logo & mark", "Type & colour", "Guidelines"] },
-  { title: "Product Design", art: "product", time: "3 to 6 weeks", text: "Flows, prototypes and interfaces your users understand on the first click, tested before a line of code.", tags: ["Research", "Wireframes", "High-fidelity UI", "Prototypes"] },
-  { title: "Marketing Sites", art: "site", time: "2 to 4 weeks", text: "Fast, animated, CMS-backed sites that turn launch traffic into booked demos.", tags: ["Next.js", "Copywriting", "CMS", "SEO & analytics"] },
-  { title: "Engineering", art: "code", time: "Ongoing", text: "Production React, Next.js and React Native, shipped by the same people who designed it.", tags: ["Frontend", "APIs", "Auth & billing", "CI/CD"] },
-  { title: "Design Systems", art: "system", time: "3 to 5 weeks", text: "Tokens, components and docs, so your own team keeps shipping UI that looks like you after we leave.", tags: ["Figma library", "Coded components", "Storybook", "Docs"] },
+  { title: "Custom Branding & Visuals", art: "brand", time: "1 to 3 weeks", text: "Logo marks, visual identities, and brand systems crafted to make your business instantly recognizable.", tags: ["Logo & mark", "Visual identity", "Type & color", "Guidelines"] },
+  { title: "Bespoke UI/UX Design", art: "product", time: "2 to 4 weeks", text: "Flows, wireframes, and interactive interfaces shaped around how your customers and team actually work.", tags: ["User flows", "Wireframes", "High-fidelity UI", "Prototypes"] },
+  { title: "Custom Websites", art: "site", time: "2 to 4 weeks", text: "Fast, responsive business sites, portfolios, landing pages, and e-commerce stores built without templates.", tags: ["Business sites", "Portfolios", "Landing pages", "E-commerce"] },
+  { title: "Web, App & ERP Development", art: "code", time: "3 to 8 weeks", text: "Custom features, ERPs, billing systems, dashboards, APIs, and third-party integrations engineered cleanly for web and mobile.", tags: ["ERPs & dashboards", "Custom apps", "APIs", "Integrations"] },
+  { title: "Ongoing Support & Scaling", art: "system", time: "Ongoing", text: "Updates, new modules, performance tuning, and direct developer support as your business grows.", tags: ["Maintenance", "New features", "Hosting & DevOps", "Direct support"] },
 ]
 
 const DEFAULT_CASES = [
-  { client: "ScribeAI", mark: "scribe", kind: "AI clinical notes", title: "Notes that write themselves, for clinics that hate paperwork.", metric: "$12M", metricLabel: "Series A, four months after launch", year: "2025", mock: "doc", tint: ["#cfe3d8", "#86b49a"] },
-  { client: "Salesive", mark: "slash", kind: "AI sales coaching", title: "A coach in every call, without the awkward silence.", metric: "+212%", metricLabel: "activation after the new onboarding", year: "2025", mock: "chat", tint: ["#e9e2cf", "#c9a865"] },
-  { client: "watchup", mark: "watch", kind: "Field-team monitoring", title: "One calm dashboard for two thousand remote crews.", metric: "3.1x", metricLabel: "trial to paid conversion", year: "2024", mock: "dashboard", tint: ["#d4e0ee", "#7d9cc4"] },
-  { client: "Venn", mark: "venn", kind: "Shared finance", title: "Money for two, designed so nobody keeps score.", metric: "48k", metricLabel: "waitlist sign-ups in launch week", year: "2024", mock: "mobile", tint: ["#e6d9e4", "#b48aa8"] },
+  { client: "Saheb Paper ERP", mark: "saheb", kind: "Manufacturing ERP", title: "End-to-end production control for paper manufacturing—from raw materials to final dispatch.", metric: "100%", metricLabel: "End-to-end QR tracking", year: "2026", mock: "erp", tint: ["#cfe3d8", "#86b49a"] },
+  { client: "Hisaab", mark: "venn", kind: "Finance & billing app", title: "Track every rupee, invoice, and ledger—without spreadsheet chaos.", metric: "Live", metricLabel: "Real-time sync", year: "2026", mock: "finance", tint: ["#e9e2cf", "#c9a865"] },
+  { client: "Studio", mark: "knot", kind: "Custom web app & design", title: "A custom workspace built around how your team actually works.", metric: "100%", metricLabel: "Built from scratch", year: "2026", mock: "workspace", tint: ["#d4e0ee", "#7d9cc4"] },
 ]
 
 const DEFAULT_STEPS = [
-  { name: "Seed", when: "Week 0 to 1", title: "Discovery", text: "We sit with your founders, your users and your data. You leave with a sharp problem, a scope and a fixed price." },
-  { name: "Sapling", when: "Weeks 1 to 3", title: "Design", text: "Brand, flows and high-fidelity screens in weekly loops. Real work every Friday, never one big reveal." },
-  { name: "Branch", when: "Weeks 3 to 7", title: "Build", text: "The designers who drew it pair with the engineers who ship it. Production code from week three, on a preview link every day." },
-  { name: "Canopy", when: "Week 8 onward", title: "Launch & grow", text: "Launch, measure, iterate. Keep us as your embedded team, or take over a codebase and a system your next hires will love." },
+  { name: "Brief", when: "Week 0 to 1", title: "Scope & Discovery", text: "We learn your business, workflows, and goals. You leave with a clear scope, timeline, and custom quote." },
+  { name: "Design", when: "Weeks 1 to 2", title: "UI/UX & Visuals", text: "Brand direction, flows, and interactive screens shared in weekly loops—shaped directly with your feedback." },
+  { name: "Build", when: "Weeks 2 to 5", title: "Custom Development", text: "The team who designed it builds it from scratch—clean code, live preview links, and zero template shortcuts." },
+  { name: "Launch", when: "Week 6 onward", title: "Launch & Support", text: "Go live smoothly with direct developer support, training, new modules, and scaling whenever you need it." },
 ]
 
 const DEFAULT_QUOTES = [
-  { quote: "Overstory felt like hiring a senior product team overnight. We went from Figma chaos to a launched product in seven weeks, and raised our A on the back of it.", name: "Maya Okafor", role: "CEO, ScribeAI", mark: "scribe" },
-  { quote: "They designed it and they built it, so nothing got lost in a handoff. Activation doubled the month the new onboarding shipped.", name: "Daniel Reyes", role: "Founder, Salesive", mark: "slash" },
-  { quote: "The design system they left behind is the reason our three new engineers still ship UI that looks like us.", name: "Priya Natarajan", role: "CTO, watchup", mark: "watch" },
+  { quote: "SkyVance turned our entire paper manufacturing workflow into one clean ERP. Every reel is QR-tracked from raw material straight to dispatch.", name: "Saheb Paper Team", role: "Manufacturing Operations · Saheb Paper ERP", mark: "saheb" },
+  { quote: "With Hisaab, invoices, receivables, and daily entries stay synced in real time—we finally stopped chasing spreadsheets.", name: "Hisaab Client", role: "Business Owner · Hisaab", mark: "venn" },
+  { quote: "No templates and no handoff confusion. Working directly with the people designing and coding the product made all the difference.", name: "Studio Partner", role: "Product Team · Custom Workspace", mark: "knot" },
 ]
 
 const DEFAULT_PLANS = [
-  { name: "Launch Sprint", price: 14000, unit: "fixed", text: "A three-week sprint for a new product, a rebrand or a launch site.", features: ["Brand or product sprint", "Two senior designers", "Clickable prototype", "Figma handover and walkthrough"], cta: "Start a sprint" },
-  { name: "Product Partner", price: 9800, quarterly: 8820, unit: "/mo", text: "Design and engineering as one subscription. The way most of our founders work with us.", features: ["Unlimited requests, one at a time", "Designer and full-stack engineer", "Friday demos, daily preview links", "Pause or cancel any month"], cta: "Book a call", featured: true, badge: "Most chosen" },
-  { name: "Embedded Team", price: null, text: "A dedicated pod for funded teams that need to move fast for a quarter or more.", features: ["Three to six person pod", "Product lead included", "Your Slack, your standups", "Response-time commitments"], cta: "Talk to us" },
+  { name: "Website & Brand", price: null, label: "Starting at", priceText: "Custom quote", unit: "per project", text: "Tailored business websites, portfolios, landing pages, e-commerce, and visual identity.", features: ["Custom branding & visuals", "Responsive UI/UX design", "Fast, template-free build", "Launch & basic SEO setup"], cta: "Request a quote" },
+  { name: "Custom App & MVP", price: null, label: "Starting at", priceText: "Custom quote", unit: "milestone-based", text: "Full-stack web and mobile apps built around your exact workflows and features.", features: ["Bespoke UI/UX & prototype", "Custom frontend, backend & APIs", "Direct developer access", "Weekly live preview builds"], cta: "Start a project", featured: true, badge: "Most popular" },
+  { name: "ERP & Dedicated Build", price: null, label: "Tailored scope", priceText: "Custom quote", unit: "project or retainer", text: "End-to-end business software, ERPs, dashboards, integrations, and ongoing scaling.", features: ["Custom workflow architecture", "QR tracking, billing & modules", "Third-party integrations", "Ongoing support & scaling"], cta: "Talk to us" },
 ]
 
 const DEFAULT_FAQ = [
-  { q: "How fast can you start?", a: "Usually within two weeks. We take on four new teams a quarter, so every project gets senior people, not whoever is free." },
-  { q: "Do you only work with SaaS startups?", a: "Mostly pre-seed to Series B SaaS and AI products. If you are building software people pay for, we are probably a fit." },
-  { q: "Who owns the work?", a: "You do, from the first day. Figma files, repositories and accounts live in your workspace, not ours." },
-  { q: "What is your stack?", a: "React, Next.js, React Native, TypeScript, Tailwind and Postgres, plus whatever your team already runs. Figma for design." },
-  { q: "Can you work alongside our team?", a: "Yes, and we like to. We often pair with a founding engineer and leave a system and docs they can carry forward." },
-  { q: "What if we need to pause?", a: "The Partner plan pauses any month. Unused days roll over for sixty days." },
+  { q: "What kinds of projects do you take on?", a: "SkyVance builds custom web apps, business websites, ERPs, mobile apps, and bespoke UI/UX for startups and businesses—tailored from scratch to match how you work." },
+  { q: "How fast can you start and deliver?", a: "We usually start within a week. Most websites and focused builds deliver in 2 to 6 weeks, while larger ERPs ship in clear weekly milestones." },
+  { q: "Do you use templates?", a: "Never. Every design, workflow, and codebase is custom-built for your requirements—no template limits and no unnecessary bloat." },
+  { q: "Who owns the work?", a: "You do, from day one. All design files, source code repositories, databases, and accounts live under your ownership." },
+  { q: "What technologies do you build with?", a: "React, Next.js, TypeScript, Tailwind CSS, Node.js, mobile apps, modern databases, QR workflows, and custom API integrations—plus Figma for UI/UX." },
+  { q: "Do you provide support after launch?", a: "Yes. You get direct access to the developers who built your product for updates, fixes, new modules, and ongoing scaling." },
 ]
 
 const DEFAULT_CTA = {
-  title: "Let's grow something worth looking up at.",
-  text: "Tell us what you are building. You will hear back from a founder within a day, with a plan and a price.",
-  button: "Book an intro call",
+  title: "Let's build something tailored to you.",
+  text: "Tell us about your idea, website, or business workflow. You will hear back directly from our team within a day with a clear plan and custom quote.",
+  button: "Start your project",
 }
 
-const DEFAULT_FOOTER = {
+const DEFAULT_FOOTER: { columns: { title: string; links: OvsLink[] }[]; city: string; timeZone: string; note: string } = {
   columns: [
     { title: "Studio", links: [{ label: "Work", href: "#work" }, { label: "Services", href: "#services" }, { label: "Process", href: "#process" }, { label: "Pricing", href: "#pricing" }] },
-    { title: "Company", links: [{ label: "About", href: "#about" }, { label: "Careers" }, { label: "Field notes" }, { label: "Press kit" }] },
+    { title: "Company", links: [{ label: "About", href: "#about" }, { label: "FAQ", href: "#faq" }, { label: "Custom Builds", href: "#services" }, { label: "Contact", href: "#contact" }] },
     { title: "Elsewhere", links: [{ label: "LinkedIn" }, { label: "X" }, { label: "Dribbble" }, { label: "GitHub" }] },
   ],
-  city: "Lisbon",
-  timeZone: "Europe/Lisbon",
-  note: "Made under the trees.",
+  city: "Gujarat, India",
+  timeZone: "Asia/Kolkata",
+  note: "Crafted with precision.",
 }
 // #endregion content
 
@@ -892,9 +891,11 @@ function PhotoCanopy({ src, season, scheme, turn, onReady, onFail }: PhotoProps)
 
 /* ------------------------------------------------------------------- marks */
 
-function Mark({ kind, uid }: { kind?: OvsMark; uid: string }) {
+function Mark({ kind, uid, mono }: { kind?: OvsMark; uid: string; mono?: boolean }) {
   const common = { className: "ovs-svg", viewBox: "0 0 24 24", "aria-hidden": true as const }
   switch (kind) {
+    case "saheb":
+      return <img className={mono ? "ovs-saheb-mark ovs-saheb-mark-bw" : "ovs-saheb-mark"} src={mono ? sahebLogoBw.src : sahebLogo.src} alt="Saheb Paper" />
     case "watch":
       return (
         <svg {...common} viewBox="0 0 30 24">
@@ -941,14 +942,16 @@ function Mark({ kind, uid }: { kind?: OvsMark; uid: string }) {
   }
 }
 
-/** The studio's mark: leaves in a ring around a patch of sky. */
+/** The studio's mark: SkyVance wing monogram. */
 function BrandMark() {
   return (
-    <svg className="ovs-svg ovs-brandmark" viewBox="0 0 32 32" aria-hidden="true">
-      {Array.from({ length: 8 }, (_, i) => (
-        <path key={i} transform={"rotate(" + i * 45 + " 16 16)"} d="M16 1.6c2.6 1.9 3.6 4.4 2.6 7.2-.6 1.6-1.6 2.4-2.6 2.8-1-.4-2-1.2-2.6-2.8-1-2.8 0-5.3 2.6-7.2z" fill="currentColor" opacity={i % 2 ? 0.55 : 1} />
-      ))}
-      <circle cx="16" cy="16" r="2.4" fill="currentColor" />
+    <svg className="ovs-svg ovs-brandmark" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M 2.6 4.34 C 3.02 5.28, 3.64 5.33, 4.58 5.33 L 24.46 5.33 C 27.58 5.33, 29.35 7.41, 29.4 10.84" />
+      <path d="M 2.6 4.34 C 2.6 6.68, 4.06 8.29, 6.87 8.29 L 15.3 8.29" />
+      <path d="M 6.61 8.29 C 6.61 10.01, 7.7 11.16, 9.78 11.16 L 17.01 11.16" />
+      <path d="M 9.57 11.16 C 9.57 12.98, 10.72 14.18, 12.8 14.18 L 19.36 14.18" />
+      <path d="M 13.74 14.18 C 13.74 15.94, 14.88 17.09, 16.96 17.09 L 19.36 17.09 C 20.71 17.09, 21.39 17.92, 22.06 19.28 L 23.52 22.19" />
+      <path d="M 25.76 11.11 C 25.55 9.7, 23.52 9.49, 22.9 10.95 C 22.58 11.78, 23.31 13.08, 24.46 14.64 C 26.43 17.3, 29.04 20.21, 28.93 23.23 C 28.83 26.14, 26.33 27.65, 24.25 27.6 C 22.37 27.6, 21.23 26.66, 20.09 25.36 L 16.75 21.3" />
     </svg>
   )
 }
@@ -956,7 +959,7 @@ function BrandMark() {
 function Logo({ logo, uid }: { logo: OvsLogo; uid: string }) {
   return (
     <span className={"ovs-logo ovs-logo-" + (logo.type || "sans")}>
-      <Mark kind={logo.mark} uid={uid} />
+      <Mark kind={logo.mark} uid={uid} mono />
       <span>{logo.name}</span>
     </span>
   )
@@ -1098,10 +1101,13 @@ function ServiceArt({ art }: { art?: OvsServiceArt }) {
         <svg className="ovs-svg" viewBox="0 0 240 160" aria-hidden="true">
           <rect width="240" height="160" rx="14" fill="var(--ovs-card)" />
           <rect x="18" y="18" width="96" height="124" rx="10" fill="var(--ovs-accent)" />
-          <g transform="translate(66 80) scale(2.2) translate(-16 -16)" fill="var(--ovs-soft)">
-            {Array.from({ length: 8 }, (_, i) => (
-              <path key={i} transform={"rotate(" + i * 45 + " 16 16)"} d="M16 1.6c2.6 1.9 3.6 4.4 2.6 7.2-.6 1.6-1.6 2.4-2.6 2.8-1-.4-2-1.2-2.6-2.8-1-2.8 0-5.3 2.6-7.2z" opacity={i % 2 ? 0.6 : 1} />
-            ))}
+          <g transform="translate(66 80) scale(2.2) translate(-16 -16)" fill="none" stroke="var(--ovs-soft)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M 2.6 4.34 C 3.02 5.28, 3.64 5.33, 4.58 5.33 L 24.46 5.33 C 27.58 5.33, 29.35 7.41, 29.4 10.84" />
+            <path d="M 2.6 4.34 C 2.6 6.68, 4.06 8.29, 6.87 8.29 L 15.3 8.29" />
+            <path d="M 6.61 8.29 C 6.61 10.01, 7.7 11.16, 9.78 11.16 L 17.01 11.16" />
+            <path d="M 9.57 11.16 C 9.57 12.98, 10.72 14.18, 12.8 14.18 L 19.36 14.18" />
+            <path d="M 13.74 14.18 C 13.74 15.94, 14.88 17.09, 16.96 17.09 L 19.36 17.09 C 20.71 17.09, 21.39 17.92, 22.06 19.28 L 23.52 22.19" />
+            <path d="M 25.76 11.11 C 25.55 9.7, 23.52 9.49, 22.9 10.95 C 22.58 11.78, 23.31 13.08, 24.46 14.64 C 26.43 17.3, 29.04 20.21, 28.93 23.23 C 28.83 26.14, 26.33 27.65, 24.25 27.6 C 22.37 27.6, 21.23 26.66, 20.09 25.36 L 16.75 21.3" />
           </g>
           {["var(--ovs-soft)", "var(--ovs-ink)", "var(--ovs-mist)", "var(--ovs-accent)"].map((c, i) => (
             <rect key={i} x={128 + (i % 2) * 50} y={18 + Math.floor(i / 2) * 50} width="42" height="42" rx="8" fill={c} stroke="var(--ovs-line)" />
@@ -1198,13 +1204,14 @@ function CaseMock({ mock, name }: { mock?: OvsMock; name: string }) {
         ))}
       </div>
     )
+  const hostLabel = mock === "erp" ? "sahebpaper-erp.app" : mock === "finance" ? "hisaab.app" : mock === "workspace" ? "studio.skyvance.app" : name.toLowerCase().replace(/\s+/g, "") + ".app"
   return (
     <div className="ovs-mock" data-mock>
       <div className="ovs-mk-bar">
         <i />
         <i />
         <i />
-        <span>{name.toLowerCase()}.app</span>
+        <span>{hostLabel}</span>
       </div>
       <div className="ovs-mk-body">
         <div className="ovs-mk-side">
@@ -1212,7 +1219,90 @@ function CaseMock({ mock, name }: { mock?: OvsMock; name: string }) {
             <span key={i} data-on={i === 1 ? "" : undefined} />
           ))}
         </div>
-        {mock === "chat" ? (
+        {mock === "erp" ? (
+          <div className="ovs-mk-main">
+            <div className="ovs-mk-headrow">
+              <div className="ovs-mk-brand">
+                <img className="ovs-saheb-mini" src={sahebLogo.src} alt="Saheb Paper" />
+                <p className="ovs-mk-sm">Production floor</p>
+              </div>
+              <span className="ovs-mk-badge"><i />QR Reel Traceability Active</span>
+            </div>
+            <div className="ovs-mk-flow">
+              <span className="ovs-mk-step" data-done="">Raw Material</span>
+              <em>→</em>
+              <span className="ovs-mk-step" data-active="">Production</span>
+              <em>→</em>
+              <span className="ovs-mk-step" data-done="">QC Passed</span>
+              <em>→</em>
+              <span className="ovs-mk-step">Dispatched</span>
+            </div>
+            <div className="ovs-mk-table">
+              {[
+                { id: "RL-2041", spec: "Kraft 180 GSM", stage: "QC Passed", tone: "ok" },
+                { id: "RL-2042", spec: "Testliner 150", stage: "Production", tone: "live" },
+                { id: "RL-2043", spec: "Duplex 250", stage: "Dispatched", tone: "ok" },
+              ].map((r) => (
+                <div className="ovs-mk-trow" key={r.id}>
+                  <b>{r.id}</b>
+                  <span>{r.spec}</span>
+                  <span className={"ovs-mk-pill ovs-mk-pill-" + r.tone}>{r.stage}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : mock === "finance" ? (
+          <div className="ovs-mk-main">
+            <div className="ovs-mk-kpis">
+              {[["Total Receivables", "₹4,82,500"], ["Today's Entries", "24"], ["Pending Dues", "₹1,18,200"]].map((k) => (
+                <div key={k[0]}>
+                  <span>{k[0]}</span>
+                  <b className="ovs-mk-kpi-sm">{k[1]}</b>
+                </div>
+              ))}
+            </div>
+            <div className="ovs-mk-table">
+              {[
+                { id: "INV-1048", spec: "Apex Traders", amt: "₹42,000" },
+                { id: "INV-1049", spec: "Mehta Packaging", amt: "₹28,500" },
+              ].map((r) => (
+                <div className="ovs-mk-trow" key={r.id}>
+                  <b>{r.id}</b>
+                  <span>{r.spec}</span>
+                  <strong className="ovs-mk-amt">{r.amt}</strong>
+                </div>
+              ))}
+            </div>
+            <svg className="ovs-svg ovs-mk-chart ovs-mk-chart-sm" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 48 C 35 42, 60 32, 95 36 S 145 20, 185 24 S 240 12, 300 6 V60 H0z" fill="var(--ovs-soft)" opacity="0.5" />
+              <path d="M0 48 C 35 42, 60 32, 95 36 S 145 20, 185 24 S 240 12, 300 6" fill="none" stroke="var(--ovs-accent)" strokeWidth="2.5" />
+            </svg>
+          </div>
+        ) : mock === "workspace" ? (
+          <div className="ovs-mk-main">
+            <div className="ovs-mk-headrow">
+              <p className="ovs-mk-h">Team Workspace</p>
+              <span className="ovs-mk-pill ovs-mk-pill-ok">On track</span>
+            </div>
+            <div className="ovs-mk-table">
+              {[
+                { title: "Brand & Design System", status: "Done", pct: "100%" },
+                { title: "Custom API & Workflows", status: "Active", pct: "72%" },
+                { title: "Client Review & QA", status: "Next", pct: "35%" },
+              ].map((t) => (
+                <div className="ovs-mk-wrow" key={t.title}>
+                  <div className="ovs-mk-wtop">
+                    <span>{t.title}</span>
+                    <b>{t.status}</b>
+                  </div>
+                  <div className="ovs-mk-prog">
+                    <i style={{ width: t.pct }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : mock === "chat" ? (
           <div className="ovs-mk-main">
             <div className="ovs-bubble">Pricing pushback, 3 min in. Try anchoring on the team plan.</div>
             <div className="ovs-bubble ovs-bubble-me">Nice. Mention the onboarding call?</div>
@@ -1259,52 +1349,224 @@ function CaseMock({ mock, name }: { mock?: OvsMock; name: string }) {
   )
 }
 
-/* -------------------------------------------------------------- the tree */
+/* ----------------------------------------------------- process blueprint */
 
-function GrowingTree({ seed }: { seed: number }) {
-  const crown = React.useMemo(() => {
-    const r = mulberry32(seed + 404)
-    return Array.from({ length: 46 }, () => {
-      const a = r() * Math.PI * 2
-      const d = Math.sqrt(r())
-      return { x: 182 + Math.cos(a) * d * 128, y: 132 + Math.sin(a) * d * 86, r: 10 + r() * 16, l: r() }
-    })
-  }, [seed])
-  const tips = [
-    [[96, 332], [262, 306]],
-    [[70, 214], [292, 186], [122, 270]],
-  ]
+const BP_BARS = [
+  { x: 126, h: 22, fill: "var(--ovs-line)" },
+  { x: 153, h: 36, fill: "var(--ovs-leaf2)" },
+  { x: 180, h: 28, fill: "var(--ovs-line)" },
+  { x: 207, h: 48, fill: "var(--ovs-accent)" },
+  { x: 234, h: 40, fill: "var(--ovs-leaf2)" },
+  { x: 261, h: 56, fill: "var(--ovs-soft)" },
+  { x: 288, h: 46, fill: "var(--ovs-accent)" },
+]
+
+function ProcessBlueprint({ uid }: { uid: string }) {
+  const glowId = uid + "bplive"
   return (
-    <svg className="ovs-svg ovs-tree" viewBox="0 0 360 540" aria-hidden="true">
-      <circle data-sun cx="300" cy="70" r="26" fill="var(--ovs-soft)" opacity="0.8" />
-      <ellipse cx="180" cy="508" rx="130" ry="12" fill="var(--ovs-line)" />
-      <g fill="none" stroke="var(--ovs-bark)" strokeLinecap="round">
-        <path data-grow="0" pathLength={1} strokeWidth="9" d="M180 506 C 176 440, 188 380, 180 320 S 172 200, 182 120" />
-        <path data-grow="1" pathLength={1} strokeWidth="4.5" d="M181 386 C 152 366, 122 354, 96 332" />
-        <path data-grow="1" pathLength={1} strokeWidth="4.5" d="M180 356 C 210 340, 238 326, 262 306" />
-        <path data-grow="2" pathLength={1} strokeWidth="3.5" d="M178 262 C 140 244, 104 238, 70 214" />
-        <path data-grow="2" pathLength={1} strokeWidth="3.5" d="M182 232 C 220 216, 262 208, 292 186" />
-        <path data-grow="2" pathLength={1} strokeWidth="3" d="M180 300 C 160 292, 140 286, 122 270" />
-      </g>
-      <g data-leaves="0">
-        <path d="M180 470c-18-2-30-12-32-26 16 0 28 8 32 26z" fill="var(--ovs-accent)" />
-        <path d="M181 462c16-6 30-4 38 8-14 6-28 4-38-8z" fill="var(--ovs-soft)" />
-      </g>
-      {tips.map((set, s) => (
-        <g data-leaves={s + 1} key={s}>
-          {set.map(([x, y], i) => (
-            <g key={i}>
-              <circle cx={x} cy={y} r="17" fill="var(--ovs-accent)" />
-              <circle cx={x + 9} cy={y - 8} r="12" fill="var(--ovs-soft)" />
-              <circle cx={x - 10} cy={y - 5} r="9" fill="var(--ovs-leaf2)" />
-            </g>
-          ))}
+    <svg className="ovs-svg ovs-tree ovs-bp" viewBox="0 0 360 540" aria-hidden="true">
+      <defs>
+        <filter id={glowId} x="-120%" y="-120%" width="340%" height="340%">
+          <feGaussianBlur stdDeviation="2.6" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      {/* Subtle launch ground shadow & outer window plinth */}
+      <ellipse data-bp-shadow cx="180" cy="482" rx="126" ry="10" fill="var(--ovs-ink)" opacity="0.08" />
+
+      {/* Stage 04 backing surface (gives polished elevated card look at Launch) */}
+      <rect data-bp-surface x="28" y="86" width="304" height="368" rx="18" fill="var(--ovs-card)" opacity="0.96" />
+
+      {/* Stage 01: Brief — minimal dashed wireframe grid & blueprint box outline */}
+      <g data-bp-grid>
+        {/* Outer dashed blueprint frame */}
+        <rect data-bp-s1="0" x="28" y="86" width="304" height="368" rx="18" fill="none" stroke="var(--ovs-ink2)" strokeWidth="1.4" strokeDasharray="6 6" opacity="0.55" />
+
+        {/* Inner blueprint alignment grid */}
+        <g data-bp-s1="1" stroke="var(--ovs-ink2)" strokeWidth="1" strokeDasharray="3 6" opacity="0.32">
+          <line x1="106" y1="128" x2="106" y2="454" />
+          <line x1="215" y1="128" x2="215" y2="454" />
+          <line x1="28" y1="128" x2="332" y2="128" />
+          <line x1="28" y1="224" x2="332" y2="224" />
+          <line x1="28" y1="322" x2="332" y2="322" />
         </g>
-      ))}
-      <g data-leaves="3">
-        {crown.map((c, i) => (
-          <circle key={i} cx={c.x} cy={c.y} r={c.r} fill={c.l > 0.66 ? "var(--ovs-soft)" : c.l > 0.33 ? "var(--ovs-leaf2)" : "var(--ovs-accent)"} opacity={0.82 + c.l * 0.18} />
+
+        {/* Faint wireframe zone outlines */}
+        <g data-bp-s1="2" fill="none" stroke="var(--ovs-ink2)" strokeWidth="1.1" strokeDasharray="4 4" opacity="0.4">
+          <rect x="42" y="142" width="58" height="298" rx="10" />
+          <rect x="112" y="142" width="206" height="76" rx="10" />
+          <rect x="112" y="230" width="97" height="86" rx="10" />
+          <rect x="221" y="230" width="97" height="86" rx="10" />
+          <rect x="112" y="328" width="206" height="112" rx="10" />
+        </g>
+
+        {/* Corner registration ticks */}
+        <g data-bp-s1="3" stroke="var(--ovs-ink2)" strokeWidth="1.25" strokeLinecap="round" opacity="0.6">
+          <path d="M12 76h10M17 71v10" />
+          <path d="M338 76h10M343 71v10" />
+          <path d="M12 464h10M17 459v10" />
+          <path d="M338 464h10M343 459v10" />
+        </g>
+
+        {/* Tiny blueprint ruler marks */}
+        <g data-bp-ruler stroke="var(--ovs-accent)" strokeWidth="1.5" strokeLinecap="round" opacity="0.75">
+          <line x1="42" y1="76" x2="108" y2="76" />
+          <circle cx="42" cy="76" r="2.2" fill="var(--ovs-accent)" />
+          <circle cx="108" cy="76" r="2.2" fill="var(--ovs-accent)" />
+        </g>
+      </g>
+
+      {/* Stage 02: Design — clean UI layout blocks, typography lines & accent pills */}
+      <g>
+        {/* Layout surface blocks */}
+        <g data-bp-block>
+          <rect x="42" y="142" width="58" height="298" rx="10" fill="var(--ovs-mist)" stroke="var(--ovs-line)" strokeWidth="1" />
+        </g>
+        <g data-bp-block>
+          <rect x="112" y="142" width="206" height="76" rx="10" fill="var(--ovs-mist)" stroke="var(--ovs-line)" strokeWidth="1" />
+        </g>
+        <g data-bp-block>
+          <rect x="112" y="230" width="97" height="86" rx="10" fill="var(--ovs-mist)" stroke="var(--ovs-line)" strokeWidth="1" />
+        </g>
+        <g data-bp-block>
+          <rect x="221" y="230" width="97" height="86" rx="10" fill="var(--ovs-mist)" stroke="var(--ovs-line)" strokeWidth="1" />
+        </g>
+        <g data-bp-block>
+          <rect x="112" y="328" width="206" height="112" rx="10" fill="var(--ovs-mist)" stroke="var(--ovs-line)" strokeWidth="1" />
+        </g>
+
+        {/* Typography lines */}
+        <g data-bp-type>
+          <rect x="52" y="212" width="38" height="6" rx="3" fill="var(--ovs-ink2)" opacity="0.32" />
+          <rect x="52" y="230" width="30" height="6" rx="3" fill="var(--ovs-ink2)" opacity="0.24" />
+          <rect x="52" y="248" width="35" height="6" rx="3" fill="var(--ovs-ink2)" opacity="0.24" />
+          <rect x="52" y="266" width="26" height="6" rx="3" fill="var(--ovs-ink2)" opacity="0.2" />
+
+          <rect x="126" y="158" width="108" height="10" rx="5" fill="var(--ovs-ink)" opacity="0.88" />
+          <rect x="126" y="176" width="144" height="6" rx="3" fill="var(--ovs-ink2)" opacity="0.42" />
+
+          <rect x="124" y="242" width="48" height="5.5" rx="2.75" fill="var(--ovs-ink2)" opacity="0.4" />
+          <rect x="233" y="242" width="44" height="5.5" rx="2.75" fill="var(--ovs-ink2)" opacity="0.4" />
+          <rect x="126" y="342" width="76" height="6.5" rx="3.25" fill="var(--ovs-ink)" opacity="0.72" />
+        </g>
+
+        {/* Soft green / lime accent pills */}
+        <g data-bp-pill>
+          <rect x="52" y="154" width="18" height="18" rx="5" fill="var(--ovs-accent)" />
+          <circle cx="61" cy="163" r="3.2" fill="var(--ovs-soft)" />
+        </g>
+        <g data-bp-pill>
+          <rect x="50" y="185" width="42" height="14" rx="7" fill="var(--ovs-accent)" />
+          <circle cx="58" cy="192" r="2.8" fill="var(--ovs-soft)" />
+          <rect x="65" y="190" width="19" height="4" rx="2" fill="var(--ovs-paper)" opacity="0.85" />
+        </g>
+        <g data-bp-pill>
+          <rect x="126" y="192" width="54" height="15" rx="7.5" fill="var(--ovs-soft)" />
+        </g>
+        <g data-bp-pill>
+          <rect x="186" y="192" width="40" height="15" rx="7.5" fill="var(--ovs-accent)" />
+        </g>
+        <g data-bp-pill>
+          <rect x="232" y="192" width="32" height="15" rx="7.5" fill="var(--ovs-line)" />
+        </g>
+        <g data-bp-pill>
+          <rect x="262" y="338" width="42" height="14" rx="7" fill="var(--ovs-soft)" opacity="0.75" />
+        </g>
+        <g data-bp-pill>
+          <circle cx="294" cy="165" r="10" fill="var(--ovs-soft)" opacity="0.45" />
+          <circle cx="294" cy="165" r="4.2" fill="var(--ovs-accent)" />
+        </g>
+        <g data-bp-pill>
+          <rect x="233" y="253" width="30" height="9" rx="4.5" fill="var(--ovs-soft)" opacity="0.85" />
+        </g>
+      </g>
+
+      {/* Stage 03: Build — connected workflow lines, chart bars & component nodes */}
+      <g>
+        {/* Connected workflow lines */}
+        <g fill="none" stroke="var(--ovs-accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path data-bp-draw="2" pathLength={1} d="M92 192 H112" />
+          <path data-bp-draw="2" pathLength={1} d="M215 218 V224 H160.5 V230" />
+          <path data-bp-draw="2" pathLength={1} d="M215 224 H269.5 V230" />
+          <path data-bp-draw="2" pathLength={1} d="M160.5 316 V328" />
+          <path data-bp-draw="2" pathLength={1} d="M269.5 316 V328" />
+          <path data-bp-draw="2" pathLength={1} d="M71 296 V372" opacity="0.45" />
+        </g>
+
+        {/* Left mid card progress ring */}
+        <circle data-bp-track cx="160.5" cy="282" r="21" fill="none" stroke="var(--ovs-line)" strokeWidth="5.5" opacity="0.75" />
+        <circle data-bp-arc pathLength={1} cx="160.5" cy="282" r="21" fill="none" stroke="var(--ovs-accent)" strokeWidth="5.5" strokeLinecap="round" transform="rotate(-90 160.5 282)" />
+        <circle data-bp-node cx="160.5" cy="282" r="4" fill="var(--ovs-soft)" />
+
+        {/* Right mid card sparkline */}
+        <path data-bp-draw="2" pathLength={1} d="M233 300 L250 289 L266 294 L284 277 L304 270" fill="none" stroke="var(--ovs-accent)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+
+        {/* Sidebar module toggles */}
+        <g data-bp-node>
+          <rect x="53" y="376" width="36" height="16" rx="8" fill="var(--ovs-accent)" />
+          <circle cx="81" cy="384" r="5" fill="var(--ovs-soft)" />
+          <rect x="53" y="402" width="36" height="16" rx="8" fill="var(--ovs-line)" />
+          <circle cx="61" cy="410" r="5" fill="var(--ovs-card)" />
+        </g>
+
+        {/* Bottom card chart baseline & bars */}
+        <line data-bp-track x1="126" y1="424" x2="304" y2="424" stroke="var(--ovs-line)" strokeWidth="1.25" />
+        {BP_BARS.map((b) => (
+          <rect key={b.x} data-bp-bar data-y={424 - b.h} data-h={b.h} x={b.x} y={424 - b.h} width="16" height={b.h} rx="4" fill={b.fill} />
         ))}
+
+        {/* Component junction nodes */}
+        {[
+          [112, 192],
+          [215, 224],
+          [160.5, 230],
+          [269.5, 230],
+          [160.5, 322],
+          [269.5, 322],
+          [304, 270],
+          [284, 277],
+          [250, 289],
+        ].map(([cx, cy], i) => (
+          <g data-bp-node key={i}>
+            <circle cx={cx} cy={cy} r="4.2" fill="var(--ovs-card)" stroke="var(--ovs-accent)" strokeWidth="1.8" />
+            <circle cx={cx} cy={cy} r="1.5" fill="var(--ovs-soft)" />
+          </g>
+        ))}
+      </g>
+
+      {/* Stage 04: Launch — polished app window chrome, glowing Live dot & check badge */}
+      <g>
+        {/* Header bar chrome */}
+        <g data-bp-chrome>
+          <path d="M28 104a18 18 0 0 1 18-18h268a18 18 0 0 1 18 18v24H28v-24z" fill="var(--ovs-mist)" />
+          <line x1="28" y1="128" x2="332" y2="128" stroke="var(--ovs-line)" strokeWidth="1.2" />
+          <circle cx="48" cy="107" r="4" fill="var(--ovs-ink2)" opacity="0.45" />
+          <circle cx="62" cy="107" r="4" fill="var(--ovs-ink2)" opacity="0.32" />
+          <circle cx="76" cy="107" r="4" fill="var(--ovs-ink2)" opacity="0.22" />
+          <rect x="94" y="97" width="144" height="20" rx="10" fill="var(--ovs-card)" stroke="var(--ovs-line)" strokeWidth="1" />
+          <rect x="108" y="104.5" width="76" height="5" rx="2.5" fill="var(--ovs-ink2)" opacity="0.35" />
+        </g>
+
+        {/* Crisp solid window border drawn over dashed wireframe */}
+        <rect data-bp-draw="3" pathLength={1} x="28" y="86" width="304" height="368" rx="18" fill="none" stroke="var(--ovs-ink)" strokeWidth="1.75" />
+
+        {/* Glowing lime/green "Live" pill badge */}
+        <g data-bp-live>
+          <rect x="248" y="95" width="70" height="24" rx="12" fill="var(--ovs-forest)" stroke="var(--ovs-soft)" strokeOpacity="0.45" strokeWidth="1" />
+          <circle className="ovs-bp-glow" cx="263" cy="107" r="6" fill="var(--ovs-soft)" opacity="0.35" />
+          <circle cx="263" cy="107" r="3.6" fill="#7ee33b" filter={"url(#" + glowId + ")"} />
+          <text x="275" y="111" fill="#edf1e6" fontSize="11" fontWeight="600" letterSpacing="0.01em">Live</text>
+        </g>
+
+        {/* Completed shipped check badge */}
+        <g data-bp-done>
+          <circle cx="322" cy="444" r="18" fill="var(--ovs-accent)" stroke="var(--ovs-card)" strokeWidth="3" />
+          <path d="M314.5 444.5l5 5 10-10.5" fill="none" stroke="var(--ovs-soft)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
       </g>
     </svg>
   )
@@ -1357,7 +1619,7 @@ function readScheme(theme: "auto" | "light" | "dark") {
 }
 
 export default function OverstoryStudioLanding({
-  brand = "Overstory",
+  brand = "SkyVance",
   links = DEFAULT_LINKS,
   status = null,
   hero,
@@ -1372,8 +1634,8 @@ export default function OverstoryStudioLanding({
   faq,
   cta = DEFAULT_CTA,
   footer = DEFAULT_FOOTER,
-  email = "hello@overstory.studio",
-  currency = "$",
+  email = "hello@skyvance.studio",
+  currency = "₹",
   season = "summer",
   photo = OVS_PHOTO,
   seed = 7,
@@ -1389,26 +1651,26 @@ export default function OverstoryStudioLanding({
   const H = { ...DEFAULT_HERO, ...hero }
   const words = H.words && H.words.length ? H.words : DEFAULT_HERO.words
   const svc = services === null ? null : {
-    kicker: services?.kicker || "What we grow",
-    title: services?.title || "One team for the brand, the product and the code behind it.",
-    text: services?.text || "Pick a single sprint or keep the whole crew. Either way you get senior people who have shipped this before.",
+    kicker: services?.kicker || "What we build",
+    title: services?.title || "One studio for your brand, interface, and custom code.",
+    text: services?.text || "From a focused website to a custom ERP or business app, you work directly with the people designing and building it.",
     items: services?.items || (DEFAULT_SERVICES as OvsService[]),
   }
   const wk = work === null ? null : {
     kicker: work?.kicker || "Selected work",
-    title: work?.title || "Products we helped grow.",
+    title: work?.title || "Products we brought to life.",
     next: work?.next || "Your product, next",
     items: work?.items || (DEFAULT_CASES as OvsCase[]),
   }
-  const pr = process === null ? null : { kicker: process?.kicker || "How we work", title: process?.title || "From seed to canopy in eight weeks.", steps: process?.steps || DEFAULT_STEPS }
+  const pr = process === null ? null : { kicker: process?.kicker || "How we work", title: process?.title || "From idea to launch.", steps: process?.steps || DEFAULT_STEPS }
   const pc = pricing === null ? null : {
     kicker: pricing?.kicker || "Engagements",
-    title: pricing?.title || "Simple pricing. No surprises at the end of the month.",
-    text: pricing?.text || "Every engagement starts with a free 30-minute call and a written plan.",
+    title: pricing?.title || "Flexible pricing tailored to what you build.",
+    text: pricing?.text || "Every project starts with a free discovery call, a clear scope, and a custom quote.",
     plans: pricing?.plans || (DEFAULT_PLANS as OvsPlan[]),
     quarterlyNote: pricing?.quarterlyNote || "Save 10%",
   }
-  const fq = faq === null ? null : { kicker: faq?.kicker || "Questions", title: faq?.title || "Things founders ask us first.", text: faq?.text || "Anything else, write to us. A founder answers every email.", items: faq?.items || DEFAULT_FAQ }
+  const fq = faq === null ? null : { kicker: faq?.kicker || "Questions", title: faq?.title || "Things clients ask us first.", text: faq?.text || "Anything else, write to us. A developer replies to every email.", items: faq?.items || DEFAULT_FAQ }
   const ft = footer === null ? null : {
     columns: footer?.columns || DEFAULT_FOOTER.columns,
     city: footer?.city || DEFAULT_FOOTER.city,
@@ -1463,7 +1725,7 @@ export default function OverstoryStudioLanding({
     e?.preventDefault()
     setMenu(false)
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" })
+    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: el.hasAttribute("data-fin") ? "end" : "start" })
   }, [])
 
   const book = (from: string) => (e: React.MouseEvent) => {
@@ -1533,6 +1795,11 @@ export default function OverstoryStudioLanding({
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
   }, [menu])
+
+  const cardCount = wk ? wk.items.length + 1 : 0
+  React.useEffect(() => {
+    setCaseIdx((i) => Math.min(i, Math.max(0, cardCount - 1)))
+  }, [cardCount])
 
   /* ------------------------------------------------ the scroll storyboard */
   useIso(() => {
@@ -1728,10 +1995,17 @@ export default function OverstoryStudioLanding({
               trigger: workEl,
               start: "top top",
               end: "bottom bottom",
-              scrub: 0.7,
+              scrub: true,
               invalidateOnRefresh: true,
               onUpdate: (s) => {
-                skew(clamp(s.getVelocity() / -260, -6, 6))
+                if (s.progress > 0 && s.progress < 1) {
+                  const target = s.direction >= 0
+                    ? clamp(Math.min(-2.4, s.getVelocity() / -260), -6, -2.4)
+                    : clamp(Math.max(2.4, s.getVelocity() / -260), 2.4, 6)
+                  skew(target)
+                } else {
+                  skew(0)
+                }
                 setCaseIdx(stepAt(s.progress, cards.length))
                 const bar = q("[data-bar]")[0] as HTMLElement | undefined
                 if (bar) bar.style.transform = "scaleX(" + s.progress + ")"
@@ -1751,18 +2025,76 @@ export default function OverstoryStudioLanding({
           })
         }
 
-        /* 7. process: the tree grows with the steps */
+        /* 7. process: blueprint evolves smoothly across Brief -> Design -> Build -> Launch */
         const proc = q("[data-process]")[0] as HTMLElement | undefined
         if (proc) {
-          const grow = gsap.timeline({ scrollTrigger: { trigger: proc.querySelector(".ovs-steps"), start: "top 65%", end: "bottom 70%", scrub: 0.8 } })
-          gsap.set(proc.querySelectorAll("[data-grow]"), { strokeDasharray: 1, strokeDashoffset: 1 })
-          gsap.set(proc.querySelectorAll("[data-leaves] > *"), { scale: 0, transformOrigin: "50% 50%" })
-          for (let s = 0; s < 4; s++) {
-            const stems = proc.querySelectorAll('[data-grow="' + s + '"]')
-            if (stems.length) grow.to(stems, { strokeDashoffset: 0, duration: 1, ease: "none" }, s)
-            grow.to(proc.querySelectorAll('[data-leaves="' + s + '"] > *'), { scale: 1, duration: 0.7, stagger: s === 3 ? 0.01 : 0.12, ease: "back.out(2.2)" }, s + 0.45)
-          }
-          grow.fromTo(proc.querySelector("[data-sun]"), { attr: { cy: 210 } }, { attr: { cy: 70 }, duration: 4, ease: "none" }, 0)
+          const bp = gsap.timeline({ scrollTrigger: { trigger: proc.querySelector(".ovs-steps"), start: "top 65%", end: "bottom 70%", scrub: 0.8 } })
+          const s1Outer = proc.querySelector('[data-bp-s1="0"]')
+          const s1Grid = proc.querySelector('[data-bp-s1="1"]')
+          const s1Zones = proc.querySelector('[data-bp-s1="2"]')
+          const s1Ticks = proc.querySelector('[data-bp-s1="3"]')
+          const ruler = proc.querySelector("[data-bp-ruler]")
+          const tracks = proc.querySelectorAll("[data-bp-track]")
+          const blocks = proc.querySelectorAll("[data-bp-block]")
+          const types = proc.querySelectorAll("[data-bp-type] > *")
+          const pills = proc.querySelectorAll("[data-bp-pill]")
+          const draw2 = proc.querySelectorAll('[data-bp-draw="2"]')
+          const draw3 = proc.querySelectorAll('[data-bp-draw="3"]')
+          const nodes = proc.querySelectorAll("[data-bp-node]")
+          const bars = proc.querySelectorAll("[data-bp-bar]")
+          const arc = proc.querySelector("[data-bp-arc]")
+
+          gsap.set(s1Outer, { autoAlpha: 0, scale: 0.96, transformOrigin: "50% 50%" })
+          gsap.set(s1Grid, { autoAlpha: 0 })
+          gsap.set(s1Zones, { autoAlpha: 0, scale: 0.97, transformOrigin: "50% 50%" })
+          gsap.set(s1Ticks, { autoAlpha: 0, scale: 0.9, transformOrigin: "50% 50%" })
+          gsap.set(ruler, { autoAlpha: 0, scaleX: 0, transformOrigin: "0% 50%" })
+          gsap.set(tracks, { autoAlpha: 0 })
+          gsap.set(proc.querySelector("[data-bp-surface]"), { autoAlpha: 0 })
+          gsap.set(proc.querySelector("[data-bp-shadow]"), { autoAlpha: 0, scale: 0.85, transformOrigin: "50% 50%" })
+          gsap.set(blocks, { autoAlpha: 0, y: 12, scale: 0.96, transformOrigin: "50% 50%" })
+          gsap.set(types, { autoAlpha: 0, scaleX: 0, transformOrigin: "0% 50%" })
+          gsap.set(pills, { autoAlpha: 0, scale: 0.65, transformOrigin: "50% 50%" })
+          gsap.set(draw2, { strokeDasharray: 1, strokeDashoffset: 1 })
+          gsap.set(draw3, { strokeDasharray: 1, strokeDashoffset: 1 })
+          gsap.set(nodes, { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%" })
+          if (arc) gsap.set(arc, { strokeDasharray: 1, strokeDashoffset: 1 })
+          bars.forEach((b) => gsap.set(b, { attr: { y: 424, height: 0 } }))
+          gsap.set(proc.querySelector("[data-bp-chrome]"), { autoAlpha: 0, y: -8 })
+          gsap.set(proc.querySelector("[data-bp-live]"), { autoAlpha: 0, scale: 0.7, transformOrigin: "50% 50%" })
+          gsap.set(proc.querySelector("[data-bp-done]"), { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%" })
+
+          // Stage 01 (Brief): starts from fully zero, then reveals dotted blueprint as you scroll in
+          bp.to(s1Outer, { autoAlpha: 0.55, scale: 1, duration: 0.35, ease: "power2.out" }, 0.05)
+          bp.to(s1Grid, { autoAlpha: 0.32, duration: 0.32, ease: "power2.out" }, 0.22)
+          bp.to(s1Zones, { autoAlpha: 0.4, scale: 1, duration: 0.32, ease: "power2.out" }, 0.34)
+          bp.to(s1Ticks, { autoAlpha: 0.6, scale: 1, duration: 0.28, ease: "power2.out" }, 0.44)
+          bp.to(ruler, { autoAlpha: 0.75, scaleX: 1, duration: 0.32, ease: "power2.out" }, 0.5)
+
+          // Stage 02 (Design): UI layout blocks, typography lines & lime pills snap in
+          bp.to(blocks, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.08, ease: "power2.out" }, 0.85)
+          bp.to(types, { autoAlpha: 1, scaleX: 1, duration: 0.45, stagger: 0.03, ease: "power2.out" }, 1.1)
+          bp.to(pills, { autoAlpha: 1, scale: 1, duration: 0.45, stagger: 0.045, ease: "back.out(1.8)" }, 1.25)
+
+          // Stage 03 (Build): wireframe dims back; workflow lines, tracks, nodes, ring & chart bars fill in
+          bp.to(proc.querySelector("[data-bp-grid]"), { opacity: 0.16, duration: 0.6, ease: "none" }, 1.8)
+          bp.to(tracks, { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, 1.85)
+          bp.to(draw2, { strokeDashoffset: 0, duration: 0.75, stagger: 0.06, ease: "power2.inOut" }, 1.85)
+          bp.to(nodes, { autoAlpha: 1, scale: 1, duration: 0.4, stagger: 0.04, ease: "back.out(2.2)" }, 2.1)
+          if (arc) bp.to(arc, { strokeDashoffset: 0.24, duration: 0.7, ease: "power2.out" }, 2.15)
+          bars.forEach((b, i) => {
+            const el = b as SVGRectElement
+            bp.to(el, { attr: { y: Number(el.dataset.y), height: Number(el.dataset.h) }, duration: 0.55, ease: "power2.out" }, 2.05 + i * 0.05)
+          })
+
+          // Stage 04 (Launch): complete polished window frame, chrome bar, glowing Live dot & check badge
+          bp.to(proc.querySelector("[data-bp-surface]"), { autoAlpha: 1, duration: 0.5, ease: "power2.out" }, 2.8)
+          bp.to(proc.querySelector("[data-bp-shadow]"), { autoAlpha: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 2.85)
+          bp.to(draw3, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 2.85)
+          bp.to(proc.querySelector("[data-bp-chrome]"), { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.1)
+          bp.to(proc.querySelector("[data-bp-live]"), { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 3.35)
+          bp.to(proc.querySelector("[data-bp-done]"), { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(2.2)" }, 3.45)
+
           proc.querySelectorAll(".ovs-step").forEach((st) => ScrollTrigger.create({ trigger: st, start: "top 62%", end: "bottom 62%", toggleClass: { targets: st, className: "ovs-on" } }))
         }
 
@@ -1780,7 +2112,7 @@ export default function OverstoryStudioLanding({
             const from = [1.5, 1.9, 2.5, 3.4]
             fz.forEach((z, i) => tl.fromTo(z, { scale: from[i], rotate: i % 2 ? 6 : -6 }, { scale: 1, rotate: 0, ease: "power3.out", duration: 0.9 }, 0))
           }
-          tl.fromTo(fin.querySelector(".ovs-fin-copy"), { autoAlpha: 0, y: 60, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: "power2.out" }, 0.45)
+          tl.fromTo(fin.querySelector(".ovs-fin-copy"), { autoAlpha: 0, y: 60, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.35, ease: "power2.out" }, 0.28)
         }
 
         /* 9. footer: the wordmark rises letter by letter */
@@ -1799,9 +2131,9 @@ export default function OverstoryStudioLanding({
       ctx.revert()
     }
     // the storyboard is built once (and again only if the photo gives way to
-    // the generated canopy); content props only change text inside it
+    // the generated canopy, or the number of work cards changes)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [usePhoto])
+  }, [usePhoto, cardCount])
 
   const onHeroReady = React.useCallback(() => {
     heroReady.current = true
@@ -1856,7 +2188,7 @@ export default function OverstoryStudioLanding({
 
   return (
     <div ref={root} className={"ovs-root " + className} data-scheme={scheme} data-season={season} data-photo={usePhoto ? "" : undefined} data-menu={menu ? "" : undefined} style={style}>
-      <style>{OVS_CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: OVS_CSS }} />
       <a className="ovs-skip" href={"#" + uid + "main"}>
         Skip to content
       </a>
@@ -1984,7 +2316,7 @@ export default function OverstoryStudioLanding({
               {H.cue}
             </a>
             <div className="ovs-veil" aria-hidden="true">
-              <p className="ovs-above">Above the canopy</p>
+              <p className="ovs-above">Built for your vision</p>
             </div>
           </div>
         </section>
@@ -2001,13 +2333,10 @@ export default function OverstoryStudioLanding({
                       {p.pic === "team" ? (
                         <>
                           <i>
-                            <b>MO</b>
+                            <b>RP</b>
                           </i>
                           <i>
-                            <b>DR</b>
-                          </i>
-                          <i>
-                            <b>PN</b>
+                            <b>DT</b>
                           </i>
                         </>
                       ) : p.pic === "chart" ? (
@@ -2111,7 +2440,7 @@ export default function OverstoryStudioLanding({
                 </div>
                 <div className="ovs-work-meter" aria-hidden="true">
                   <span className="ovs-work-count">
-                    {String(caseIdx + 1).padStart(2, "0")} / {String(wk.items.length + 1).padStart(2, "0")}
+                    {String(Math.min(caseIdx + 1, wk.items.length + 1)).padStart(2, "0")} / {String(wk.items.length + 1).padStart(2, "0")}
                   </span>
                   <span className="ovs-work-track">
                     <i data-bar />
@@ -2146,7 +2475,10 @@ export default function OverstoryStudioLanding({
                 <article className="ovs-card ovs-card-next" data-card>
                   <a href="#contact" onClick={book("work")} className="ovs-card-link">
                     <BrandMark />
-                    <span className="ovs-card-next-t">{wk.next}</span>
+                    <div>
+                      <span className="ovs-card-next-t">{wk.next}</span>
+                      <p className="ovs-card-next-p">Start a custom app, website, or ERP project tailored to your team.</p>
+                    </div>
                     <span className="ovs-btn ovs-btn-dark">
                       Start a project <Arrow />
                     </span>
@@ -2168,7 +2500,7 @@ export default function OverstoryStudioLanding({
               <div className="ovs-proc-grid">
                 <div className="ovs-tree-col">
                   <div className="ovs-tree-stick">
-                    <GrowingTree seed={seed} />
+                    <ProcessBlueprint uid={uid} />
                   </div>
                 </div>
                 <ol className="ovs-steps">
@@ -2191,7 +2523,7 @@ export default function OverstoryStudioLanding({
 
         {/* --------------------------------------------------------- quotes */}
         {curQuote ? (
-          <section className="ovs-shade" data-sec="quotes" aria-label="What founders say" onPointerEnter={() => setQuotePaused(true)} onPointerLeave={() => setQuotePaused(false)} onFocus={() => setQuotePaused(true)} onBlur={() => setQuotePaused(false)}>
+          <section className="ovs-shade" data-sec="quotes" aria-label="What our clients say" onPointerEnter={() => setQuotePaused(true)} onPointerLeave={() => setQuotePaused(false)} onFocus={() => setQuotePaused(true)} onBlur={() => setQuotePaused(false)}>
             {usePhoto ? <div className="ovs-shade-photo" aria-hidden="true" style={{ backgroundImage: "url(" + photo + ")" }} /> : null}
             <div className="ovs-dapple" aria-hidden="true">
               <i />
@@ -2202,7 +2534,7 @@ export default function OverstoryStudioLanding({
             <div className="ovs-wrap ovs-quote-wrap">
               <p className="ovs-kicker ovs-kicker-light" data-rv>
                 <span className="ovs-kicker-n">( ✦ )</span>
-                <span>In the shade, with founders</span>
+                <span>What our clients say</span>
               </p>
               <figure className="ovs-quote" data-quote aria-live="polite">
                 <blockquote>
@@ -2263,15 +2595,17 @@ export default function OverstoryStudioLanding({
                 </div>
                 <div className="ovs-head-side" data-rv>
                   <p className="ovs-lede">{pc.text}</p>
-                  <div className="ovs-seg" role="group" aria-label="Billing" data-q={quarterly ? "" : undefined}>
-                    <span className="ovs-seg-pill" aria-hidden="true" />
-                    <button type="button" aria-pressed={!quarterly} onClick={() => setQuarterly(false)}>
-                      Monthly
-                    </button>
-                    <button type="button" aria-pressed={quarterly} onClick={() => setQuarterly(true)}>
-                      Quarterly <em>{pc.quarterlyNote}</em>
-                    </button>
-                  </div>
+                  {pc.plans.some((p) => p.quarterly !== undefined) ? (
+                    <div className="ovs-seg" role="group" aria-label="Billing" data-q={quarterly ? "" : undefined}>
+                      <span className="ovs-seg-pill" aria-hidden="true" />
+                      <button type="button" aria-pressed={!quarterly} onClick={() => setQuarterly(false)}>
+                        Monthly
+                      </button>
+                      <button type="button" aria-pressed={quarterly} onClick={() => setQuarterly(true)}>
+                        Quarterly <em>{pc.quarterlyNote}</em>
+                      </button>
+                    </div>
+                  ) : null}
                 </div>
               </div>
               <div className="ovs-plans">
@@ -2298,9 +2632,10 @@ export default function OverstoryStudioLanding({
                           {p.name}
                           {p.badge ? <span>{p.badge}</span> : null}
                         </p>
+                        {p.label ? <p className="ovs-plan-eyebrow">{p.label}</p> : null}
                         <p className="ovs-plan-price">
-                          {v === null ? <span>Custom</span> : <Price value={v} currency={currency} still={still} />}
-                          {v !== null ? <small>{p.unit === "/mo" ? "/month" : p.unit || ""}</small> : null}
+                          {v === null ? <span>{p.priceText || "Custom quote"}</span> : <Price value={v} currency={currency} still={still} />}
+                          {p.unit ? <small>{p.unit === "/mo" ? "/month" : p.unit}</small> : null}
                         </p>
                         <p className="ovs-plan-text">{p.text}</p>
                         <ul>
@@ -2401,13 +2736,13 @@ export default function OverstoryStudioLanding({
           <div className="ovs-wrap">
             <div className="ovs-foot-top">
               <form className="ovs-news" onSubmit={subscribe} noValidate>
-                <label htmlFor={uid + "mail"}>Field notes, once a month. What we learn shipping for startups.</label>
+                <label htmlFor={uid + "mail"}>Studio updates, once a month. What we learn building custom software.</label>
                 <div className="ovs-news-row">
                   <input
                     id={uid + "mail"}
                     type="email"
                     autoComplete="email"
-                    placeholder="you@startup.com"
+                    placeholder="you@company.com"
                     value={mail}
                     onChange={(e) => {
                       setMail(e.target.value)
@@ -2421,7 +2756,7 @@ export default function OverstoryStudioLanding({
                   </button>
                 </div>
                 <p id={uid + "mailmsg"} className="ovs-news-msg" aria-live="polite" data-state={mailState}>
-                  {mailState === "invalid" ? "That email does not look right." : mailState === "error" ? "Something went wrong. Try again?" : mailState === "done" ? "You are in. First notes land next month." : ""}
+                  {mailState === "invalid" ? "That email does not look right." : mailState === "error" ? "Something went wrong. Try again?" : mailState === "done" ? "You are in. First update lands next month." : ""}
                 </p>
               </form>
               <div className="ovs-foot-cols">
@@ -2454,18 +2789,18 @@ export default function OverstoryStudioLanding({
               </div>
             </div>
           </div>
-          <a href="http://localhost:3001" className="ovs-wordmark" data-wordmark style={{textDecoration:'none',color:'inherit',display:'block'}} aria-label="Saheb Paper">
+          <div className="ovs-wordmark" data-wordmark aria-hidden="true">
             {Array.from(brand).map((ch, i) => (
               <span key={i}>{ch}</span>
             ))}
-          </a>
+          </div>
           <div className="ovs-wrap ovs-foot-bottom">
             <span>
               © {new Date().getFullYear()} {brand} Studio
             </span>
             <span>{ft.note}</span>
             <button type="button" className="ovs-top" onClick={() => root.current?.scrollIntoView({ behavior: still ? "auto" : "smooth" })}>
-              Back to the canopy
+              Back to top
               <svg className="ovs-svg ovs-arrow" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -2591,6 +2926,9 @@ const OVS_CSS = `
 .ovs-logo-row>span{display:flex}
 .ovs-logo{display:inline-flex;align-items:center;gap:8px;font-size:clamp(16px,1.5vw,22px);line-height:1;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1);cursor:default}
 .ovs-logo .ovs-svg{height:1.15em;width:auto}
+.ovs-saheb-mark{display:block;height:1.5em;width:auto;object-fit:contain;flex:none}
+.ovs-root[data-scheme="dark"] .ovs-saheb-mark:not(.ovs-saheb-mark-bw),.ovs-quote-mark .ovs-saheb-mark{background:#fff;padding:3px 6px;border-radius:6px;height:30px}
+.ovs-root[data-scheme="dark"] .ovs-saheb-mark-bw{filter:invert(1)}
 .ovs-logo-heavy{font-weight:700;letter-spacing:-.04em}
 .ovs-logo-sans{font-weight:500;letter-spacing:-.03em}
 .ovs-logo-serif{font-family:var(--ovs-serif);font-weight:400;letter-spacing:-.01em}
@@ -2692,6 +3030,7 @@ const OVS_CSS = `
 .ovs-card-meta{display:grid;grid-template-columns:1fr auto;gap:8px 30px;padding:22px 26px 24px;align-items:end}
 .ovs-card-client{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
 .ovs-card-client .ovs-svg{height:18px;width:auto}
+.ovs-card-client .ovs-saheb-mark{height:24px;width:auto}
 .ovs-card-client span{font-weight:400;color:var(--ovs-ink2);margin-left:6px;font-size:14px}
 .ovs-card-title{font-size:clamp(19px,1.7vw,24px);letter-spacing:-.03em;font-weight:500;line-height:1.2;max-width:22em}
 .ovs-card-metric{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
@@ -2702,8 +3041,9 @@ const OVS_CSS = `
 .ovs-work[data-h] .ovs-card-next{width:min(40vw,440px)}
 .ovs-card-next .ovs-card-link{align-items:flex-start;justify-content:space-between;padding:34px;gap:40px;min-height:300px}
 .ovs-card-next .ovs-brandmark{width:64px;height:64px;color:#10150d;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.ovs-card-next:hover .ovs-brandmark{transform:rotate(180deg)}
-.ovs-card-next-t{font-size:clamp(36px,3.6vw,56px);letter-spacing:-.05em;line-height:1;font-weight:500}
+.ovs-card-next:hover .ovs-brandmark{transform:translate(3px,-3px) scale(1.06)}
+.ovs-card-next-t{display:block;font-size:clamp(36px,3.6vw,56px);letter-spacing:-.05em;line-height:1;font-weight:500}
+.ovs-card-next-p{margin-top:14px;font-size:15px;line-height:1.45;color:rgba(16,21,13,.76);max-width:24em}
 .ovs-card-next .ovs-btn-dark{background:#10150d;color:#f4f6f0}
 .ovs-mock{position:relative;width:min(100%,520px);border-radius:16px;background:var(--ovs-card);box-shadow:0 40px 80px -30px rgba(10,20,8,.45),0 0 0 1px rgba(0,0,0,.05);overflow:hidden;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .ovs-card:hover .ovs-mock{transform:translateY(-8px)}
@@ -2720,6 +3060,33 @@ const OVS_CSS = `
 .ovs-mk-kpis span{font-size:10px;color:var(--ovs-ink2)}
 .ovs-mk-kpis b{font-size:17px;letter-spacing:-.03em;font-weight:600}
 .ovs-mk-chart{width:100%;height:96px}
+.ovs-mk-chart-sm{height:48px}
+.ovs-mk-headrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ovs-mk-brand{display:flex;align-items:center;gap:8px}
+.ovs-saheb-mini{display:block;height:20px;width:auto;object-fit:contain;background:#fff;padding:1px 3px;border-radius:4px;flex:none}
+.ovs-mk-badge{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:color-mix(in oklab,var(--ovs-soft) 45%,transparent);color:var(--ovs-accent);white-space:nowrap}
+.ovs-mk-badge i{width:6px;height:6px;border-radius:50%;background:#3da331}
+.ovs-mk-flow{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:9.5px;font-weight:500}
+.ovs-mk-flow em{font-style:normal;opacity:.45;font-size:9px}
+.ovs-mk-step{padding:3px 7px;border-radius:6px;border:1px solid var(--ovs-line);color:var(--ovs-ink2);white-space:nowrap}
+.ovs-mk-step[data-done]{background:color-mix(in oklab,var(--ovs-soft) 35%,transparent);border-color:transparent;color:var(--ovs-ink)}
+.ovs-mk-step[data-active]{background:var(--ovs-accent);border-color:transparent;color:#f6f8f0}
+.ovs-mk-table{display:flex;flex-direction:column;gap:5px}
+.ovs-mk-trow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:10.5px;padding:6px 8px;border-radius:8px;background:color-mix(in oklab,var(--ovs-mist) 65%,transparent)}
+.ovs-mk-trow b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ovs-mk-trow span:nth-child(2){color:var(--ovs-ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ovs-mk-amt{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ovs-accent);white-space:nowrap}
+.ovs-root[data-scheme="dark"] .ovs-mk-amt,.ovs-root[data-scheme="dark"] .ovs-mk-badge{color:var(--ovs-soft)}
+.ovs-mk-pill{font-size:9px;font-weight:600;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.ovs-mk-pill-ok{background:color-mix(in oklab,var(--ovs-soft) 50%,transparent);color:#10150d}
+.ovs-mk-pill-live{background:var(--ovs-accent);color:#f6f8f0}
+.ovs-mk-kpis .ovs-mk-kpi-sm{font-size:13.5px;white-space:nowrap}
+.ovs-mk-wrow{display:flex;flex-direction:column;gap:5px;padding:7px 9px;border-radius:8px;background:color-mix(in oklab,var(--ovs-mist) 65%,transparent)}
+.ovs-mk-wtop{display:flex;justify-content:space-between;align-items:center;font-size:10.5px}
+.ovs-mk-wtop b{font-size:9.5px;color:var(--ovs-accent);font-weight:600}
+.ovs-root[data-scheme="dark"] .ovs-mk-wtop b{color:var(--ovs-soft)}
+.ovs-mk-prog{height:5px;border-radius:999px;background:var(--ovs-line);overflow:hidden}
+.ovs-mk-prog i{display:block;height:100%;border-radius:999px;background:var(--ovs-accent)}
 .ovs-bubble{align-self:flex-start;max-width:82%;font-size:11.5px;line-height:1.35;padding:8px 11px;border-radius:12px 12px 12px 4px;background:var(--ovs-mist)}
 .ovs-bubble-me{align-self:flex-end;background:var(--ovs-ink);color:var(--ovs-paper);border-radius:12px 12px 4px 12px}
 .ovs-mk-wave{display:flex;align-items:center;gap:3px;height:32px;margin-top:2px}
@@ -2745,6 +3112,9 @@ const OVS_CSS = `
 .ovs-tree-col{position:relative}
 .ovs-tree-stick{position:sticky;top:max(100px,calc(50svh - 280px));height:min(560px,70svh);display:flex;align-items:center;justify-content:center}
 .ovs-tree{width:auto;height:min(560px,70svh)}
+.ovs-bp-glow{transform-box:fill-box;transform-origin:center;animation:ovs-bp-pulse 2s ease-out infinite}
+.ovs-root[data-still] .ovs-bp-glow{animation:none}
+@keyframes ovs-bp-pulse{0%{transform:scale(.85);opacity:.65}70%{transform:scale(2.1);opacity:0}100%{transform:scale(2.1);opacity:0}}
 .ovs-steps{display:flex;flex-direction:column}
 .ovs-step{min-height:min(68svh,560px);display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.28;transition:opacity .7s;border-top:1px solid var(--ovs-line);padding:30px 0}
 .ovs-step.ovs-on{opacity:1}
@@ -2808,7 +3178,8 @@ const OVS_CSS = `
 .ovs-plan[data-featured] .ovs-plan-in{background:var(--ovs-forest)}
 .ovs-plan-name{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:16px}
 .ovs-plan-name span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--ovs-soft);color:#10150d}
-.ovs-plan-price{display:flex;align-items:baseline;gap:6px;font-size:clamp(40px,3.8vw,56px);letter-spacing:-.05em;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.ovs-plan-eyebrow{font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.6;margin-bottom:-12px}
+.ovs-plan-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;font-size:clamp(34px,3.2vw,48px);letter-spacing:-.045em;font-weight:500;line-height:1.05;font-variant-numeric:tabular-nums}
 .ovs-plan-price small{font-size:15px;letter-spacing:0;opacity:.6;font-weight:400}
 .ovs-plan-text{font-size:15px;opacity:.72}
 .ovs-plan ul{display:flex;flex-direction:column;gap:11px;padding:20px 0;border-top:1px solid var(--ovs-line);flex:1}
@@ -2858,8 +3229,8 @@ const OVS_CSS = `
 .ovs-foot-cols a:hover{background-size:100% 1px}
 .ovs-clock{display:flex;align-items:center;gap:8px;font-size:15px;font-variant-numeric:tabular-nums}
 .ovs-clock i{width:7px;height:7px;border-radius:50%;background:#4cbb3f;animation:ovs-pulse 2.2s infinite}
-.ovs-wordmark{display:block;font-size:clamp(80px,18vw,280px);line-height:1;font-weight:600;margin-top:clamp(40px,7vw,85px);padding:0 clamp(20px,4vw,48px) 0.2em;margin-bottom:clamp(8px,1vw,16px);max-width:1240px;margin:0 auto;position:relative;z-index:1;padding-left:calc(clamp(20px,4vw,48px) + 0.06em);padding-right:0.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;letter-spacing:-.02em;user-select:none}
-.ovs-wordmark span{display:inline-block;background:linear-gradient(180deg,#FFFFFF,#C9CDD3 70%,#F2F3F5 92%);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .6s cubic-bezier(.2,.8,.2,1);padding-bottom:0.2em}
+.ovs-wordmark{display:flex;justify-content:center;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;width:100%;max-width:1240px;margin:clamp(40px,7vw,85px) auto 0;padding:0 clamp(16px,4vw,48px);font-size:clamp(42px,16.5vw,224px);line-height:1.12;font-weight:600;position:relative;z-index:1;letter-spacing:0;user-select:none}
+.ovs-wordmark span{display:inline-block;flex:none;background:linear-gradient(180deg,#FFFFFF 16%,#C9CDD3 66%,#F2F3F5 88%);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .6s cubic-bezier(.2,.8,.2,1);padding:0.08em 0.1em 0.28em;margin:-0.08em -0.115em -0.14em}
 .ovs-wordmark span:hover{transform:translateY(-6%)}
 .ovs-foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:22px;padding-bottom:26px;border-top:1px solid rgba(237,241,230,.12);font-size:13.5px;color:rgba(237,241,230,.6)}
 .ovs-top{display:inline-flex;align-items:center;gap:8px;color:#edf1e6;font-size:13.5px}

@@ -12,7 +12,7 @@ const OVS_CSS = `
 export default function NotFound() {
   return (
     <div className="ovs-root" data-scheme="dark">
-      <style>{OVS_CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: OVS_CSS }} />
       <div style={{
         display: "flex",
         flexDirection: "column",
@@ -43,7 +43,7 @@ export default function NotFound() {
           color: "var(--ovs-ink)",
           margin: "0 0 16px 0"
         }}>
-          Lost in the canopy
+          Page not found
         </h2>
         <p style={{
           fontSize: "clamp(16px, 2vw, 20px)",
@@ -52,7 +52,7 @@ export default function NotFound() {
           margin: "0 0 32px 0",
           maxWidth: "480px"
         }}>
-          The page you&apos;re looking for has wandered off into the trees.
+          The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
         <Link href="/" style={{
           display: "inline-flex",
@@ -67,7 +67,7 @@ export default function NotFound() {
           fontWeight: 500,
           transition: "transform .2s"
         }}>
-          Return to the canopy
+          Back to home
         </Link>
       </div>
     </div>
